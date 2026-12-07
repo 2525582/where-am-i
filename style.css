@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; min-height: 100vh; background: var(--mint); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
 button, input { font: inherit; }
 button { color: inherit; }
-.grain { position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .12; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+.grain { position: fixed; inset: -60px; pointer-events: none; z-index: 20; opacity: .18; animation: grainMove .5s steps(4) infinite; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
 .ambient { position: fixed; border-radius: 50%; filter: blur(2px); pointer-events: none; opacity: .48; }
 .ambient-one { width: 38vw; height: 38vw; background: #f4dce8; top: -20vw; right: -8vw; }
 .ambient-two { width: 30vw; height: 30vw; background: #e4e3f1; bottom: -18vw; left: -10vw; }
@@ -223,3 +223,35 @@ h1 em { font-style: normal; color: #66816d; }
 .portal-frame .portal-caption { z-index: 2; }
 .screen-restricted { background: linear-gradient(rgba(241,240,232,.87), rgba(241,240,232,.95)), url("images/corridor.jpg") center / cover no-repeat; }
 .card-image img, .detail-image img { filter: saturate(1.05); }
+
+/* ===== Unsettling staging layer ===== */
+.dream-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.dream-bg-layer { position: absolute; inset: -6%; background-size: cover; background-position: center; opacity: 0; transition: opacity 2.8s ease; filter: blur(1.5px) saturate(.92) brightness(1.06); animation: dreamDrift 26s ease-in-out infinite alternate; }
+.dream-bg-layer.on { opacity: .23; }
+@keyframes dreamDrift { from { transform: scale(1) translate(0,0); } to { transform: scale(1.14) translate(-1.6%, 1.2%); } }
+@keyframes grainMove { 0% { transform: translate(0,0); } 25% { transform: translate(-18px,10px); } 50% { transform: translate(12px,-14px); } 75% { transform: translate(-8px,-6px); } 100% { transform: translate(0,0); } }
+.scanlines { position: fixed; inset: 0; z-index: 21; pointer-events: none; opacity: .055; background: repeating-linear-gradient(0deg, #10201a 0 1px, transparent 1px 3px); }
+.vignette { position: fixed; inset: 0; z-index: 21; pointer-events: none; background: radial-gradient(ellipse at center, transparent 52%, rgba(18,30,24,.30) 100%); animation: vignetteBreath 8s ease-in-out infinite alternate; }
+@keyframes vignetteBreath { from { opacity: .65; } to { opacity: 1; } }
+.portal-photo { animation: portalBreathe 30s ease-in-out infinite alternate; }
+@keyframes portalBreathe { from { transform: scale(1); } to { transform: scale(1.13); } }
+.entrance-art { transition: transform .5s ease; transform-style: preserve-3d; }
+.screen-detail::before { content: ""; position: absolute; inset: 0; background-image: var(--detail-bg, none); background-size: cover; background-position: center; opacity: .15; filter: blur(3px) saturate(.9); pointer-events: none; }
+.watcher { position: fixed; right: 18px; bottom: 18px; z-index: 25; width: 118px; opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+.watcher img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border: 1px solid rgba(40,60,50,.4); filter: contrast(1.05); }
+.watcher span { display: block; margin-top: 6px; font: 7px var(--mono); letter-spacing: .12em; color: #526b59; background: rgba(241,240,232,.85); padding: 5px 6px; }
+.watcher.show { opacity: .92; transform: none; }
+html.glitching .screen.active { animation: glitchShift .26s steps(2) both; }
+html.glitching h1, html.glitching h2 { text-shadow: 3px 0 rgba(211,90,140,.5), -3px 0 rgba(70,150,190,.5); }
+html.glitching img { filter: hue-rotate(35deg) contrast(1.12) saturate(1.2); }
+@keyframes glitchShift { 0% { transform: translate(0); } 25% { transform: translate(-5px,2px) skewX(-1deg); } 55% { transform: translate(4px,-2px); } 100% { transform: translate(0); } }
+.record-card.glitch-card { animation: cardGlitch .3s steps(2) 2; }
+@keyframes cardGlitch { 0% { transform: translate(0); } 30% { transform: translate(-4px,1px) rotate(-.6deg); } 60% { transform: translate(3px,-1px); } 100% { transform: translate(0); } }
+.detail-image img { animation: detailBreathe 24s ease-in-out infinite alternate; }
+@keyframes detailBreathe { from { transform: scale(1); } to { transform: scale(1.09); } }
+.ambient-one { animation: ambientDrift 24s ease-in-out infinite alternate; }
+.ambient-two { animation: ambientDrift 30s ease-in-out infinite alternate-reverse; }
+@keyframes ambientDrift { from { transform: translate(0,0); } to { transform: translate(-4vw, 3vh); } }
+.facility-clock.glitch-clock { color: #b04a72; }
+.screen-detail > * { position: relative; z-index: 1; }
+.screen-detail::before { z-index: 0; }

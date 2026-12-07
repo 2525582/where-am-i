@@ -370,3 +370,117 @@ document.getElementById("sound-toggle").addEventListener("click", () => {
 
 // Start with a quiet, believable archive preview in the background.
 renderRecords();
+
+/* ===== Unsettling staging: drifting backgrounds, glitches, watchers ===== */
+const DREAM_IMAGES = ["images/entrance.jpg","images/corridor.jpg","images/room.jpg","images/sky.jpg","images/playground.jpg","images/pool.jpg","images/visitor.jpg","images/stranger.jpg"];
+const bgLayers = [document.getElementById("dream-bg-a"), document.getElementById("dream-bg-b")];
+let bgIndex = 0, bgActive = 0;
+function setDreamBackground(src) {
+  const next = 1 - bgActive;
+  bgLayers[next].style.backgroundImage = `url("${src}")`;
+  bgLayers[next].classList.add("on");
+  bgLayers[bgActive].classList.remove("on");
+  bgActive = next;
+}
+setDreamBackground(DREAM_IMAGES[0]);
+setInterval(() => {
+  if (screens.detail.classList.contains("active") && currentRecord && currentRecord.image) {
+    setDreamBackground(currentRecord.image);
+    return;
+  }
+  bgIndex = (bgIndex + 1) % DREAM_IMAGES.length;
+  setDreamBackground(DREAM_IMAGES[bgIndex]);
+}, 9000);
+
+const detailObserver = new MutationObserver(() => {
+  const img = document.querySelector("#detail-image img");
+  document.getElementById("detail").style.setProperty("--detail-bg", img ? `url("${img.getAttribute("src")}")` : "none");
+});
+detailObserver.observe(document.getElementById("detail-image"), { childList: true });
+
+function triggerGlitch() {
+  document.documentElement.classList.add("glitching");
+  setTimeout(() => document.documentElement.classList.remove("glitching"), 300);
+}
+(function scheduleGlitch() {
+  setTimeout(() => { triggerGlitch(); scheduleGlitch(); }, 9000 + Math.random() * 16000);
+})();
+
+const NOTICES = [
+  "Some memories may appear unfamiliar. This is considered normal.",
+  "If a record contains your name, please do not open it twice.",
+  "The corridor on Level 0 is longer than it was yesterday.",
+  "Please ignore any visitors who resemble you.",
+  "Today's afternoon has been extended until further notice.",
+  "If the swings are moving, leave the outdoor sector immediately."
+];
+let noticeIndex = 0;
+setInterval(() => {
+  noticeIndex = (noticeIndex + 1) % NOTICES.length;
+  const el = document.getElementById("notice-text");
+  if (el) el.textContent = NOTICES[noticeIndex];
+}, 11000);
+
+const pretitle = document.querySelector(".hero-pretitle");
+if (pretitle) {
+  const originalPretitle = pretitle.textContent;
+  setInterval(() => {
+    if (Math.random() < 0.35 && screens.entrance.classList.contains("active")) {
+      pretitle.textContent = "YOU NEVER LEFT.";
+      setTimeout(() => { pretitle.textContent = originalPretitle; }, 2100);
+    }
+  }, 14000);
+}
+
+const watcher = document.getElementById("watcher");
+const visitorCount = document.getElementById("visitor-count");
+setInterval(() => {
+  if (Math.random() < 0.4) {
+    if (visitorCount) visitorCount.textContent = "2";
+    if (watcher) watcher.classList.add("show");
+    setTimeout(() => {
+      if (visitorCount) visitorCount.textContent = "1";
+      if (watcher) watcher.classList.remove("show");
+    }, 3400);
+  }
+}, 21000);
+
+const clockEl = document.getElementById("facility-clock");
+setInterval(() => {
+  if (Math.random() < 0.09) {
+    clockEl.classList.add("glitch-clock");
+    clockEl.textContent = "00:00:00";
+    setTimeout(() => clockEl.classList.remove("glitch-clock"), 750);
+  }
+}, 4000);
+
+setInterval(() => {
+  const cards = document.querySelectorAll(".record-card");
+  if (cards.length && screens.archive.classList.contains("active")) {
+    const card = cards[Math.floor(Math.random() * cards.length)];
+    card.classList.add("glitch-card");
+    setTimeout(() => card.classList.remove("glitch-card"), 700);
+  }
+}, 13000);
+
+const WHISPERS = [
+  "A NEW MEMORY HAS BEEN ADDED SOMEWHERE.",
+  "PLEASE DO NOT TURN AROUND.",
+  "YOUR VISIT HAS BEEN RECORDED. AGAIN.",
+  "SOMEONE ELSE IS READING THIS FILE."
+];
+(function scheduleWhisper() {
+  setTimeout(() => {
+    if (!screens.entrance.classList.contains("active")) showToast(WHISPERS[Math.floor(Math.random() * WHISPERS.length)]);
+    scheduleWhisper();
+  }, 45000 + Math.random() * 30000);
+})();
+
+const entranceArt = document.querySelector(".entrance-art");
+if (entranceArt && window.matchMedia("(pointer: fine)").matches) {
+  document.getElementById("entrance").addEventListener("mousemove", event => {
+    const x = (event.clientX / window.innerWidth - 0.5) * 10;
+    const y = (event.clientY / window.innerHeight - 0.5) * 8;
+    entranceArt.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${-y}deg)`;
+  });
+}
