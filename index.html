@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c9dcc9">
+  <meta name="description" content="A private archive between dreams and memories.">
+  <title>WHERE AM I? — The Lost Memory Facility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-home aria-label="Return to entrance">
+      <span class="brand-mark">W?</span>
+      <span>THE LOST MEMORY FACILITY<small>EST. UNKNOWN / SECTOR 00</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="facility-clock" id="facility-clock">00:00:00</span>
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Toggle ambient sound" title="Ambient sound is off">SOUND: OFF</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ENTRANCE -->
+    <section class="screen screen-entrance active" id="entrance" aria-labelledby="hero-title">
+      <div class="entrance-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNIDENTIFIED LOCATION / VISITOR DETECTED</p>
+          <p class="hero-pretitle">YOU HAVE BEEN HERE BEFORE.</p>
+          <h1 id="hero-title">WHERE<br><em>AM I</em><span class="question">?</span></h1>
+          <div class="hero-rule"><span></span><span>WELCOME BACK</span><span></span></div>
+          <p class="hero-description">A facility for memories that never happened.<br>Every forgotten thing has a place here.</p>
+          <button class="enter-button" id="enter-button" type="button">
+            <span class="enter-icon">?</span><span>ENTER THE FACILITY<small>施設内へ進む</small></span><b>01</b>
+          </button>
+          <p class="micro-note">PLEASE DO NOT TRUST YOUR SENSE OF DIRECTION.</p>
+        </div>
+
+        <div class="entrance-art">
+          <div class="art-coordinate">N 00°00'00" / E 00°00'00"</div>
+          <div class="portal-frame">
+            <div class="portal-sky"></div>
+            <div class="portal-sun"></div>
+            <div class="portal-hall">
+              <div class="hall-door door-back"></div>
+              <div class="hall-floor"></div>
+              <div class="hall-wall wall-left"></div>
+              <div class="hall-wall wall-right"></div>
+              <div class="hall-sign">THIS WAY<br><span>MAYBE</span></div>
+            </div>
+            <div class="portal-caption">FIG. 00 — THE ENTRANCE</div>
+          </div>
+          <div class="floating-label label-a">MEMORY<br>NOT FOUND</div>
+          <div class="floating-label label-b">DREAM INDEX<br>∞ / ∞</div>
+          <div class="crosshair crosshair-a">+</div>
+          <div class="crosshair crosshair-b">+</div>
+        </div>
+      </div>
+      <div class="entrance-footer">
+        <span>FACILITY ACCESS: TEMPORARILY GRANTED</span>
+        <span>SCROLL TO REMEMBER</span>
+        <span>VISITOR ID: <b id="visitor-id">000-000</b></span>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="screen screen-archive" id="archive" aria-labelledby="archive-title" aria-hidden="true">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SECTOR 01 / STORAGE</p>
+          <h2 id="archive-title">MEMORY <em>INDEX</em><sup>01</sup></h2>
+          <p class="section-subtitle">Collected fragments from an unknown place.</p>
+        </div>
+        <div class="heading-stamp"><span>AUTHORIZED</span><b>VISITOR</b><small>ACCESS / 01</small></div>
+      </div>
+
+      <div class="archive-notice">
+        <span class="notice-symbol">!</span>
+        <p><b>FACILITY NOTICE</b><br><span id="notice-text">Some memories may appear unfamiliar. This is considered normal.</span></p>
+        <span class="notice-code">MSG. 001</span>
+      </div>
+
+      <div class="archive-toolbar">
+        <div class="filter-group" id="filter-group" aria-label="Filter records">
+          <button class="filter-button selected" data-filter="all" type="button">ALL FILES <span>06</span></button>
+          <button class="filter-button" data-filter="character" type="button">SUBJECTS</button>
+          <button class="filter-button" data-filter="artwork" type="button">VISUALS</button>
+          <button class="filter-button" data-filter="other" type="button">MISC.</button>
+        </div>
+        <label class="search-box">
+          <span>SEARCH</span><input id="search-input" type="search" placeholder="SEARCH RECORDS..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+
+      <div class="archive-meta">
+        <span>SHOWING <b id="showing-count">06</b> / <b id="total-count">06</b> RECORDS</span>
+        <span>ORDER: <b>RECENTLY REMEMBERED</b></span>
+        <span class="meta-right">CLICK A FILE TO INSPECT</span>
+      </div>
+
+      <div class="record-grid" id="record-grid"></div>
+
+      <div class="archive-bottom">
+        <span>END OF VISIBLE RECORDS</span>
+        <span class="bottom-symbol">?</span>
+        <span>THERE MAY BE MORE.</span>
+      </div>
+      <footer class="site-footer">
+        <span>THE LOST MEMORY FACILITY © UNKNOWN</span>
+        <button type="button" class="text-button" id="restricted-button">RESTRICTED AREA</button>
+        <button type="button" class="text-button" data-home>EXIT FACILITY</button>
+      </footer>
+    </section>
+
+    <!-- DETAIL -->
+    <section class="screen screen-detail" id="detail" aria-labelledby="detail-title" aria-hidden="true">
+      <div class="detail-topline">
+        <button class="back-button" id="back-button" type="button">BACK TO INDEX <small>一覧へ戻る</small></button>
+        <span class="detail-breadcrumb">FACILITY / ARCHIVE / <b id="detail-breadcrumb-id">FILE 001</b></span>
+        <span class="detail-live"><i></i> LIVE RECORD</span>
+      </div>
+      <div class="detail-layout">
+        <div class="detail-visual-column">
+          <div class="detail-image-wrap">
+            <div class="detail-image" id="detail-image">
+              <div class="placeholder-art"><span>IMAGE<br>NOT FOUND</span><b>?</b></div>
+            </div>
+            <span class="image-corner image-corner-tl">ARCHIVE IMAGE / 01</span>
+            <span class="image-corner image-corner-br">DO NOT REMOVE</span>
+          </div>
+          <div class="visual-caption"><span>FIGURE <b id="detail-figure">001</b></span><span>VISUAL DATA / <b>STORED</b></span></div>
+          <div class="detail-side-note">“Somewhere between what happened<br>and what you remember.”</div>
+        </div>
+        <div class="detail-information">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ARCHIVE RECORD / <span id="detail-category">SUBJECT</span></p>
+          <div class="detail-number" id="detail-number">FILE NO. 001</div>
+          <h2 id="detail-title">Untitled memory</h2>
+          <p class="detail-subtitle" id="detail-subtitle"></p>
+          <div class="detail-tags" id="detail-tags"></div>
+          <div class="detail-rule"><span>RECORD CONTENTS</span><i></i></div>
+          <div class="detail-fields" id="detail-fields"></div>
+          <div class="detail-bottom-note"><span>END OF RECORD</span><span>DO YOU REMEMBER THIS?</span></div>
+        </div>
+      </div>
+      <footer class="site-footer detail-footer">
+        <span>THE LOST MEMORY FACILITY © UNKNOWN</span>
+        <span id="detail-footer-id">RECORD 001 / 006</span>
+        <button type="button" class="text-button" id="next-record">NEXT RECORD</button>
+      </footer>
+    </section>
+
+    <!-- RESTRICTED -->
+    <section class="screen screen-restricted" id="restricted" aria-labelledby="restricted-title" aria-hidden="true">
+      <button type="button" class="back-button restricted-back" id="restricted-back">RETURN TO INDEX</button>
+      <div class="restricted-content">
+        <p class="eyebrow">SECTOR 09 / UNAUTHORIZED ACCESS</p>
+        <div class="restricted-symbol">?</div>
+        <h2 id="restricted-title">THIS ROOM<br><em>DOES NOT EXIST.</em></h2>
+        <p class="restricted-message">No records should be stored here.<br>There is nothing to see. Please return to the archive.</p>
+        <div class="restricted-terminal"><span> SYSTEM MESSAGE / 09:??:??</span><p id="terminal-message">> visitor detected<br>> checking memory integrity...<br>> error: visitor already registered</p></div>
+        <button type="button" class="enter-button restricted-enter" id="restricted-enter">I UNDERSTAND</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="transition-overlay" id="transition-overlay" aria-hidden="true"><span>RECALLING...</span></div>
+  <script src="script.js"></script>
+</body>
+</html>
