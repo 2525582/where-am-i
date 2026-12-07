@@ -11,7 +11,7 @@ const RECORDS = [
     category: "character",
     typeLabel: "SUBJECT",
     tags: ["UNKNOWN", "DREAM RESIDUE", "HUMAN?"],
-    image: "",
+    image: "images/stranger.jpg",
     color: "#e6d9e4",
     fields: [
       { label: "NAME", value: "The Familiar Stranger" },
@@ -27,7 +27,7 @@ const RECORDS = [
     category: "other",
     typeLabel: "LOCATION",
     tags: ["LIMINAL", "LOCATION", "RESTRICTED"],
-    image: "",
+    image: "images/room.jpg",
     color: "#d5e5d8",
     fields: [
       { label: "LOCATION", value: "North wing / Level 0" },
@@ -43,7 +43,7 @@ const RECORDS = [
     category: "artwork",
     typeLabel: "VISUAL",
     tags: ["SKY", "FRAGMENT", "UNSORTED"],
-    image: "",
+    image: "images/sky.jpg",
     color: "#d9e5ed",
     fields: [
       { label: "FILE TYPE", value: "Visual record" },
@@ -59,7 +59,7 @@ const RECORDS = [
     category: "other",
     typeLabel: "LOCATION",
     tags: ["CHILDHOOD", "ECHO", "AFTER HOURS"],
-    image: "",
+    image: "images/playground.jpg",
     color: "#f0dce4",
     fields: [
       { label: "LOCATION", value: "Outdoor sector / Unknown" },
@@ -75,7 +75,7 @@ const RECORDS = [
     category: "artwork",
     typeLabel: "VISUAL",
     tags: ["COLOR STUDY", "MEMORY", "BLUE"],
-    image: "",
+    image: "images/pool.jpg",
     color: "#d7e1ef",
     fields: [
       { label: "MAIN COLOR", value: "Pale blue" },
@@ -91,7 +91,7 @@ const RECORDS = [
     category: "character",
     typeLabel: "SUBJECT",
     tags: ["VISITOR", "IDENTITY LOST", "FILE ERROR"],
-    image: "",
+    image: "images/visitor.jpg",
     color: "#e6e5cf",
     fields: [
       { label: "IDENTITY", value: "Not registered" },

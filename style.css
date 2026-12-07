@@ -216,3 +216,10 @@ h1 em { font-style: normal; color: #66816d; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Dreamcore photo layer */
+.portal-photo { position: absolute; inset: 15px; width: calc(100% - 30px); height: calc(100% - 30px); object-fit: cover; z-index: 1; }
+.portal-frame:has(.portal-photo) .portal-sky, .portal-frame:has(.portal-photo) .portal-sun, .portal-frame:has(.portal-photo) .portal-hall { display: none; }
+.portal-frame .portal-caption { z-index: 2; }
+.screen-restricted { background: linear-gradient(rgba(241,240,232,.87), rgba(241,240,232,.95)), url("images/corridor.jpg") center / cover no-repeat; }
+.card-image img, .detail-image img { filter: saturate(1.05); }
